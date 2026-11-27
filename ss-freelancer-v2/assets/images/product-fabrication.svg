@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of custom metal fabrication">
+  <rect width="800" height="600" fill="#f4f7f9"/>
+  <g fill="none" stroke="#cbd6de" stroke-width="2">
+    <path d="M0 500h800M0 100h800"/>
+    <path d="M100 0v600M700 0v600"/>
+  </g>
+  <g fill="none" stroke="#94a5b3" stroke-width="4" stroke-linejoin="round">
+    <path d="M250 190h300l50 60v160l-50 60H250l-50-60V250z"/>
+    <path d="M250 190v220M600 190v220"/>
+    <path d="M200 250h400M200 410h400"/>
+  </g>
+  <g fill="none" stroke="#c98b3e" stroke-width="5">
+    <circle cx="280" cy="300" r="18"/><circle cx="520" cy="300" r="18"/>
+    <circle cx="280" cy="360" r="18"/><circle cx="520" cy="360" r="18"/>
+    <path d="M360 330h80"/>
+  </g>
+  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#15283b" letter-spacing="2">CUSTOM FABRICATION</text>
+  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#a56b25" letter-spacing="2">PLACEHOLDER</text>
+</svg>

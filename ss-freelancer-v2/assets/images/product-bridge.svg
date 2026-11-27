@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of bridge components">
+  <rect width="800" height="600" fill="#f4f7f9"/>
+  <g fill="none" stroke="#cbd6de" stroke-width="2">
+    <path d="M0 500h800M0 100h800"/>
+    <path d="M100 0v600M700 0v600"/>
+  </g>
+  <g fill="none" stroke="#94a5b3" stroke-width="4" stroke-linejoin="round">
+    <path d="M100 400h600"/>
+    <path d="M100 300h600"/>
+    <path d="M140 300l60 100 60-100 60 100 60-100 60 100 60-100 60 100 60-100 60 100 60-100"/>
+    <path d="M140 300v-40h520v40"/>
+    <path d="M100 400v60M700 400v60"/>
+  </g>
+  <g fill="#c98b3e">
+    <circle cx="200" cy="300" r="7"/><circle cx="320" cy="300" r="7"/><circle cx="440" cy="300" r="7"/><circle cx="560" cy="300" r="7"/><circle cx="680" cy="300" r="7"/>
+  </g>
+  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#15283b" letter-spacing="2">BRIDGE COMPONENTS</text>
+  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#a56b25" letter-spacing="2">PLACEHOLDER</text>
+</svg>

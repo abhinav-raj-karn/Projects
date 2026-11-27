@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Placeholder illustration of a fabrication workshop">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#dce4e9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="#f2f5f7"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#aebcc7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 620V330l180-110 180 110v290"/>
+    <path d="M100 620h400"/>
+    <path d="M140 330h320"/>
+    <path d="M180 300v320M260 300v320M340 300v320M420 300v320"/>
+    <path d="M180 420h240M180 500h240"/>
+    <path d="M560 620V250h360v370"/>
+    <path d="M540 250h400"/>
+    <path d="M600 250v370M880 250v370"/>
+    <path d="M600 340h280M600 430h280M600 520h280"/>
+    <path d="M620 620v-90h240v90"/>
+    <path d="M980 620V380l120-70v310"/>
+    <path d="M960 620h160"/>
+    <path d="M1000 400v220M1080 400v220"/>
+  </g>
+
+  <g fill="#c98b3e" opacity=".85">
+    <circle cx="300" cy="460" r="7"/><circle cx="740" cy="385" r="7"/><circle cx="740" cy="475" r="7"/>
+  </g>
+
+  <rect x="50" y="50" width="1100" height="800" fill="none" stroke="#c4d0d9" stroke-width="2"/>
+  <text x="80" y="115" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#15283b" letter-spacing="4">WORKSHOP / FABRICATION</text>
+  <text x="80" y="155" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#a56b25" letter-spacing="2">PLACEHOLDER — REPLACE WITH A REAL PHOTO</text>
+  <text x="1120" y="810" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#8b9ba8" letter-spacing="3">SS / 001</text>
+</svg>

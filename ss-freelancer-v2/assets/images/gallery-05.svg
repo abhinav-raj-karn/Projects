@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" role="img" aria-label="Placeholder: finished enclosures photo">
+  <rect width="1000" height="750" fill="#eef2f5"/>
+  <g fill="none" stroke="#c9d4dc" stroke-width="2"><path d="M0 600h1000M0 150h1000"/><path d="M125 0v750M875 0v750"/></g>
+  <g fill="none" stroke="#91a2b0" stroke-width="5" stroke-linejoin="round">
+    <path d="M220 230l50-30h240l50 30v280l-50 30H270l-50-30z"/>
+    <path d="M270 200v310M510 200v310"/>
+    <path d="M270 250h240v210H270z"/>
+    <path d="M560 300l40-25h190l40 25v210l-40 25H600l-40-25z"/>
+    <path d="M600 275v235M790 275v235"/>
+  </g>
+  <g stroke="#c98b3e" stroke-width="5" stroke-linecap="round"><path d="M300 300h180M300 340h180M640 350h120M640 390h120"/></g>
+  <text x="40" y="710" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#15283b" letter-spacing="2">ENCLOSURES / DISPATCH</text>
+  <text x="960" y="710" text-anchor="end" font-family="Arial, sans-serif" font-size="16" fill="#a56b25" letter-spacing="2">PLACEHOLDER 05</text>
+</svg>
