@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of electrical panels">
-  <rect width="800" height="600" fill="#f4f7f9"/>
-  <g fill="none" stroke="#cbd6de" stroke-width="2">
+  <rect width="800" height="600" fill="#173540"/>
+  <g fill="none" stroke="#2b4d59" stroke-width="2">
     <path d="M0 500h800M0 100h800"/>
     <path d="M100 0v600M700 0v600"/>
   </g>
-  <g fill="none" stroke="#94a5b3" stroke-width="4">
+  <g fill="none" stroke="#5c7d88" stroke-width="4">
     <rect x="150" y="150" width="230" height="300"/>
     <rect x="420" y="150" width="230" height="300"/>
     <path d="M150 250h230M420 250h230"/>
   </g>
-  <g fill="none" stroke="#c98b3e" stroke-width="4">
+  <g fill="none" stroke="#f47b42" stroke-width="4">
     <circle cx="190" cy="200" r="12"/><circle cx="230" cy="200" r="12"/><circle cx="270" cy="200" r="12"/>
     <circle cx="460" cy="200" r="12"/><circle cx="500" cy="200" r="12"/><circle cx="540" cy="200" r="12"/>
     <path d="M180 300h170M180 340h170M180 380h110"/>
     <path d="M450 300h170M450 340h170M450 380h110"/>
   </g>
-  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#15283b" letter-spacing="2">ELECTRICAL PANELS</text>
-  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#a56b25" letter-spacing="2">PLACEHOLDER</text>
+  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#eef6f6" letter-spacing="2">ELECTRICAL PANELS</text>
+  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#ffb27a" letter-spacing="2">PLACEHOLDER</text>
 </svg>

@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder illustration of sheet-metal enclosures">
-  <rect width="800" height="600" fill="#f4f7f9"/>
-  <g fill="none" stroke="#cbd6de" stroke-width="2">
+  <rect width="800" height="600" fill="#173540"/>
+  <g fill="none" stroke="#2b4d59" stroke-width="2">
     <path d="M0 500h800M0 100h800"/>
     <path d="M100 0v600M700 0v600"/>
   </g>
-  <g fill="none" stroke="#94a5b3" stroke-width="4" stroke-linejoin="round">
+  <g fill="none" stroke="#5c7d88" stroke-width="4" stroke-linejoin="round">
     <path d="M180 200l70-45h300l70 45v260l-70 45H250l-70-45z"/>
     <path d="M250 155v350M600 155v350"/>
     <path d="M250 200h350v260H250z"/>
   </g>
-  <g fill="none" stroke="#c98b3e" stroke-width="4">
+  <g fill="none" stroke="#f47b42" stroke-width="4">
     <path d="M290 240h270M290 275h270M290 310h180"/>
     <circle cx="570" cy="380" r="14"/>
     <circle cx="570" cy="420" r="14"/>
   </g>
-  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#15283b" letter-spacing="2">SHEET-METAL ENCLOSURES</text>
-  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#a56b25" letter-spacing="2">PLACEHOLDER</text>
+  <text x="40" y="560" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#eef6f6" letter-spacing="2">SHEET-METAL ENCLOSURES</text>
+  <text x="760" y="560" text-anchor="end" font-family="Arial, sans-serif" font-size="14" fill="#ffb27a" letter-spacing="2">PLACEHOLDER</text>
 </svg>
