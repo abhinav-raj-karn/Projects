@@ -40,7 +40,7 @@ Search `index.html` for `data-placeholder` / `TODO`. The list is:
 |---|---|---|
 | WhatsApp number | hero, contact list | Replace `910000000000` in `wa.me` links and the displayed `+91 00000 00000` |
 | Phone number | hero, contact list, footer | Replace `+910000000000` in `tel:` links and displayed numbers |
-| Email address | contact list, footer | Replace `hello@example.com` |
+| Email address | contact list, footer | Added `ssfreelancer@zohomail.in` — confirm with owner before launch |
 | Hero photo | hero figure | Replace `assets/images/hero-workshop.svg` with a real workshop photo |
 | Hero facts | hero | Add real years / projects / sectors, or delete the facts row |
 | Products introduction, descriptions, specs | products | Add real materials, sizes, ratings, lead times |
