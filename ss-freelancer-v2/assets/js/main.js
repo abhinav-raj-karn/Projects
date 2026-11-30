@@ -1,4 +1,4 @@
-/* S.S FREELANCER — v2 interactions. Vanilla JS, no dependencies. */
+/* SS FREELANCER — v2 interactions. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
 

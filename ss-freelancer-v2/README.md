@@ -1,4 +1,4 @@
-# S.S FREELANCER — v2
+# SS FREELANCER — v2
 
 A static one-page site: plain HTML, CSS and vanilla JavaScript. No packages, no build step, no external requests — it works offline.
 
