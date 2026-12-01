@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15283b">
+  <meta name="description" content="Send your drawing, material and requirements to SS FREELANCER in a few simple steps.">
+  <title>Send a Drawing | SS FREELANCER</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/drawing.js" defer></script>
+</head>
+<body class="is-draft">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#home" aria-label="SS FREELANCER — home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/images/logo-temp.png" alt="" width="512" height="512"></span>
+        <span class="brand-text">
+          <strong>SS <span>FREELANCER</span></strong>
+          <small lang="hi">कार्य के लिए सदैव तत्पर</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation"
+        aria-controls="primary-nav" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="index.html">Back to site <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-compact" id="drawing-home">
+      <div class="container">
+        <p class="eyebrow">Send a drawing</p>
+        <h1>Share your drawing in a few steps.</h1>
+        <p class="lede">Tell us what you need, add your material requirements, and attach your drawing. We’ll review it and get back to you within 1–2 working days.</p>
+        <p class="hero-quick-links">Prefer WhatsApp? <a href="https://wa.me/919155501444?text=Hello%2C%20I%E2%80%99d%20like%20to%20send%20a%20drawing%20for%20a%20quotation." target="_blank" rel="noopener noreferrer">Message us directly ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section wizard-section">
+      <div class="container wizard-layout">
+        <aside class="wizard-aside" aria-label="Steps">
+          <p class="eyebrow">How it works</p>
+          <h2>Four quick steps.</h2>
+          <ol class="wizard-steps">
+            <li class="is-active"><span class="step-num">1</span><span>Your contact details</span></li>
+            <li><span class="step-num">2</span><span>Material &amp; requirement</span></li>
+            <li><span class="step-num">3</span><span>Attach your drawing</span></li>
+            <li><span class="step-num">4</span><span>Review &amp; send</span></li>
+          </ol>
+        </aside>
+
+        <div class="wizard-card">
+          <form id="drawing-form" method="POST" enctype="multipart/form-data"
+            action="https://formsubmit.co/ssfreelancer@zohomail.in"
+            data-endpoint="https://formsubmit.co/ajax/ssfreelancer@zohomail.in" novalidate>
+
+            <div class="wizard-progress" aria-hidden="true"><span id="wizard-progress-fill"></span></div>
+
+            <fieldset class="wizard-step is-active" data-step="1">
+              <h3>Your contact details</h3>
+              <p>So we can get back to you about the drawing.</p>
+              <div class="field">
+                <label for="draw-name">Full name *</label>
+                <input id="draw-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="draw-name-error">
+                <p class="field-error" id="draw-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="draw-phone">Phone / WhatsApp *</label>
+                <input id="draw-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="draw-phone-error">
+                <p class="field-error" id="draw-phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="draw-email">Email (optional)</label>
+                <input id="draw-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="draw-email-error">
+                <p class="field-error" id="draw-email-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="wizard-step" data-step="2">
+              <h3>Material &amp; requirement</h3>
+              <p>The more detail you share, the easier it is to quote accurately.</p>
+              <div class="field">
+                <label for="draw-category">Interested in</label>
+                <select id="draw-category" name="category">
+                  <option value="">Select a category</option>
+                  <option>Sheet-Metal Enclosures &amp; Industrial Cabinets</option>
+                  <option>Bridge &amp; Structural Components</option>
+                  <option>Custom Sheet-Metal &amp; Fabrication</option>
+                  <option>Industrial Machinery Parts</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="draw-material">Material *</label>
+                <input id="draw-material" name="material" type="text" maxlength="150" placeholder="e.g. Mild steel, stainless steel, aluminium" aria-describedby="draw-material-error">
+                <p class="field-error" id="draw-material-error"></p>
+              </div>
+              <div class="field">
+                <label for="draw-quantity">Quantity (optional)</label>
+                <input id="draw-quantity" name="quantity" type="text" maxlength="80" placeholder="e.g. 20 pieces">
+              </div>
+              <div class="field">
+                <label for="draw-requirements">Requirements *</label>
+                <textarea id="draw-requirements" name="requirements" rows="5" maxlength="2000" placeholder="Size, thickness, finish, tolerances or any other details" aria-describedby="draw-requirements-error"></textarea>
+                <p class="field-error" id="draw-requirements-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="wizard-step" data-step="3">
+              <h3>Attach your drawing</h3>
+              <p>PDF, image, DWG, DXF or ZIP — up to 10 MB.</p>
+              <div class="field">
+                <label for="draw-file">Drawing file *</label>
+                <input id="draw-file" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.zip" aria-describedby="draw-file-error draw-file-hint">
+                <p class="field-hint" id="draw-file-hint">No file ready? <a href="https://wa.me/919155501444?text=Hello%2C%20I%E2%80%99d%20like%20to%20send%20a%20drawing%20for%20a%20quotation." target="_blank" rel="noopener noreferrer">Send it on WhatsApp ↗</a></p>
+                <p class="field-error" id="draw-file-error"></p>
+              </div>
+              <div class="field">
+                <label for="draw-note">Anything else? (optional)</label>
+                <textarea id="draw-note" name="note" rows="3" maxlength="1000" placeholder="Add any note for the workshop"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="wizard-step" data-step="4">
+              <h3>Review &amp; send</h3>
+              <p>Please check the details before sending.</p>
+              <dl class="review-list">
+                <div><dt>Name</dt><dd id="review-name">—</dd></div>
+                <div><dt>Phone</dt><dd id="review-phone">—</dd></div>
+                <div><dt>Email</dt><dd id="review-email">—</dd></div>
+                <div><dt>Category</dt><dd id="review-category">—</dd></div>
+                <div><dt>Material</dt><dd id="review-material">—</dd></div>
+                <div><dt>Quantity</dt><dd id="review-quantity">—</dd></div>
+                <div><dt>Requirements</dt><dd id="review-requirements">—</dd></div>
+                <div><dt>Drawing</dt><dd id="review-file">—</dd></div>
+              </dl>
+              <div class="field field-check">
+                <input id="draw-consent" name="consent" type="checkbox" required aria-describedby="draw-consent-error">
+                <label for="draw-consent">I agree to be contacted about this drawing. *</label>
+                <p class="field-error" id="draw-consent-error"></p>
+              </div>
+            </fieldset>
+
+            <div class="wizard-actions">
+              <button class="btn btn-secondary" type="button" id="wizard-prev" hidden>← Back</button>
+              <button class="btn btn-primary" type="button" id="wizard-next">Next step →</button>
+              <button class="btn btn-primary" type="submit" id="wizard-submit" hidden>Send drawing →</button>
+            </div>
+
+            <p class="form-status" id="drawing-status" role="status" aria-live="polite"></p>
+            <p class="form-footnote" data-placeholder="Drawing delivery">Demo UI — test file delivery with FormSubmit before launch.</p>
+
+            <input type="hidden" name="_subject" value="New drawing enquiry — SS FREELANCER">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="">
+            <input type="hidden" name="_replyto" id="draw-replyto" value="">
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="draw-website">Website</label>
+              <input id="draw-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="footer-brand" href="index.html#home">SS <strong>FREELANCER</strong></a>
+        <p>Industrial manufacturing and custom metal fabrication in Greater Noida, Uttar Pradesh.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html#products">Products</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a href="index.html#gallery">Gallery</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="tel:+919155501444">+91 91555 01444</a>
+        <a href="mailto:ssfreelancer@zohomail.in">ssfreelancer@zohomail.in</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> SS FREELANCER. All rights reserved.</p>
+      <p>Greater Noida, Uttar Pradesh</p>
+    </div>
+  </footer>
+</body>
+</html>

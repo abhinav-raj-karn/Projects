@@ -1,0 +1,26 @@
+[Unit]
+Description=Company attendance kiosk (fullscreen browser)
+After=graphical.target attendance-server.service
+Wants=attendance-server.service
+
+[Service]
+Type=simple
+User=attendance
+# Auto-grants camera permission in kiosk mode; the device is physically
+# attached and this user is the only one logged in.
+ExecStart=/usr/bin/chromium \
+  --kiosk \
+  --no-first-run \
+  --noerrdialogs \
+  --disable-infobars \
+  --disable-session-crashed-bubble \
+  --disable-features=Translate \
+  --use-fake-ui-for-media-stream \
+  --password-store=basic \
+  --overscroll-history-navigation=0 \
+  http://127.0.0.1:8000/kiosk/
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance — Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">Attendance <span>/ admin</span></div>
+    <div class="token-box">
+      <input id="token" type="password" placeholder="admin token" autocomplete="off" />
+      <button id="saveToken" class="small">Save</button>
+      <a href="/kiosk/" class="small ghost">Kiosk →</a>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="employees">Employees</button>
+    <button class="tab" data-tab="report">Report</button>
+  </nav>
+
+  <main>
+    <div id="authBanner" class="auth-banner hidden">
+      <strong>Locked.</strong> Paste the admin token from <code>config.toml</code>
+      into the box at the top right and press <strong>Save</strong>.
+      Every admin request without it returns 401.
+    </div>
+
+    <section id="tab-today" class="panel">
+      <div class="row">
+        <h2>Punches</h2>
+        <div class="row-actions">
+          <input type="date" id="punchDate" />
+          <button id="refreshPunches" class="small">Refresh</button>
+        </div>
+      </div>
+      <div id="punchList" class="muted">Load a token to see punches.</div>
+    </section>
+
+    <section id="tab-employees" class="panel hidden">
+      <div class="row">
+        <h2>Employees</h2>
+        <button id="refreshEmployees" class="small">Refresh</button>
+      </div>
+
+      <form id="addForm" class="card">
+        <div class="grid">
+          <label>Code <input id="newCode" required placeholder="E001" /></label>
+          <label>Name <input id="newName" required placeholder="Asha Rao" /></label>
+          <label>PIN (optional) <input id="newPin" placeholder="fallback PIN" /></label>
+        </div>
+        <button class="primary">Add employee</button>
+        <span id="addMsg" class="msg"></span>
+      </form>
+
+      <table id="empTable">
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Photos</th><th>Active</th><th>Enroll</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-report" class="panel hidden">
+      <div class="row">
+        <h2>Monthly report</h2>
+        <div class="row-actions">
+          <input type="month" id="reportMonth" />
+          <button id="loadReport" class="small">Load</button>
+          <button id="downloadCsv" class="small">Download CSV</button>
+        </div>
+      </div>
+      <div id="reportSummary" class="muted"></div>
+      <table id="reportTable">
+        <thead>
+          <tr>
+            <th>Code</th><th>Name</th><th>Date</th><th>In</th><th>Out</th>
+            <th>Hours</th><th>Late</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

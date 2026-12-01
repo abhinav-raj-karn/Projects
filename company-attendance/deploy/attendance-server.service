@@ -1,0 +1,29 @@
+[Unit]
+Description=Company attendance API + face recognition
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Replace with the deployment user and project path.
+User=attendance
+WorkingDirectory=/opt/company-attendance
+Environment=ATTENDANCE_HOME=/opt/company-attendance
+ExecStart=/opt/company-attendance/.venv/bin/attendance serve --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=3
+
+# The kiosk is a browser on the same machine; keep the server light and
+# predictable on a dual-core CPU.
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Nice=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/company-attendance/data /opt/company-attendance/config.toml
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# Give the entrance camera a stable name.
+#
+# Without this, /dev/video0 becomes /dev/video2 after a reboot or a replug and
+# the kiosk silently opens the wrong device. Find your camera's ID with:
+#
+#   ls -l /dev/v4l/by-id/
+#
+# then replace the serial below and set [camera] device in config.toml to the
+# same symlink path.
+#
+# Install:
+#   sudo cp deploy/99-attendance-camera.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+SUBSYSTEM=="video4linux", KERNEL=="video*", \
+  ATTRS{idVendor}=="REPLACE", ATTRS{idProduct}=="REPLACE", \
+  SYMLINK+="attendance-camera", MODE="0660", GROUP="video"
