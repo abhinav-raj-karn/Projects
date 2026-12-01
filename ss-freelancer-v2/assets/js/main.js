@@ -149,7 +149,7 @@
     });
   }
 
-  /* ---- Enquiry form: validation only until a backend is connected ---- */
+  /* ---- Enquiry form: validation + FormSubmit delivery ---- */
   const form = $("#enquiry-form");
   const status = $("#form-status");
 
@@ -174,7 +174,29 @@
     };
 
     const consent = $("#consent", form);
-    const honeypot = form.elements.website;
+    const honeypot = $("[name='_honey']", form);
+    const submitButton = $("#form-submit", form);
+    const endpoint = form.dataset.endpoint;
+    const nextField = $("[name='_next']", form);
+
+    const setNextUrl = () => {
+      if (!nextField) return;
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      url.searchParams.set("sent", "1");
+      nextField.value = url.toString();
+    };
+
+    const sentParams = new URLSearchParams(window.location.search);
+    if (sentParams.get("sent") === "1") {
+      if (status) {
+        status.classList.remove("error");
+        status.textContent = "Thanks — your enquiry has been sent. We'll reply within 1–2 working days.";
+      }
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      if (contact) contact.scrollIntoView({ block: "start" });
+    }
 
     const clearError = (element) => {
       if (!element) return;
@@ -205,8 +227,27 @@
 
     if (consent) consent.addEventListener("change", () => clearError(consent));
 
-    form.addEventListener("submit", (event) => {
+    const setBusy = (busy) => {
+      form.setAttribute("aria-busy", String(busy));
+      if (!submitButton) return;
+      submitButton.disabled = busy;
+      submitButton.innerHTML = busy
+        ? "Sending <span aria-hidden=\"true\">…</span>"
+        : "Send enquiry <span aria-hidden=\"true\">→</span>";
+    };
+
+    let fallbackAttempted = false;
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+
+      if (window.location.protocol === "file:") {
+        if (status) {
+          status.classList.add("error");
+          status.textContent = "Open this page through the local server (http://localhost:8000), then try again.";
+        }
+        return;
+      }
 
       if (honeypot && honeypot.value) {
         if (status) {
@@ -242,9 +283,57 @@
         return;
       }
 
+      if (!endpoint) {
+        if (status) {
+          status.classList.add("error");
+          status.textContent = "Enquiry service is unavailable. Please email or call us.";
+        }
+        return;
+      }
+
+      setBusy(true);
       if (status) {
         status.classList.remove("error");
-        status.textContent = "Looks good — this is a local demo. Connect a form service before launch.";
+        status.textContent = "Sending your enquiry…";
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form)
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || result.success === false || result.success === "false") {
+          throw new Error(result.message || "The enquiry service rejected the submission.");
+        }
+
+        form.reset();
+        Object.keys(rules).forEach((key) => clearError(rules[key].element));
+        clearError(consent);
+
+        if (status) {
+          status.classList.remove("error");
+          status.textContent = "Thanks — your enquiry has been sent. We'll reply within 1–2 working days.";
+        }
+      } catch (error) {
+        console.warn("AJAX enquiry failed; trying a normal form submission:", error);
+
+        if (!fallbackAttempted && window.location.protocol !== "file:") {
+          fallbackAttempted = true;
+          setNextUrl();
+          form.submit();
+          return;
+        }
+
+        if (status) {
+          status.classList.add("error");
+          status.textContent = "Couldn't send right now. Please try again or WhatsApp +91 91555 01444.";
+        }
+        console.error("Enquiry submission failed:", error);
+      } finally {
+        setBusy(false);
       }
     });
   }

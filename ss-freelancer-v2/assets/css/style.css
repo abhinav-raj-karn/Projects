@@ -318,6 +318,8 @@ body.is-draft [data-placeholder]::after {
 .hero .btn-whatsapp:hover { background: #25D366; border-color: #25D366; color: #ffffff; }
 .hero .btn-secondary { border-color: rgba(255, 255, 255, .35); color: white; }
 .hero .btn-secondary:hover { border-color: white; background: rgba(255, 255, 255, .08); }
+.hero .btn-email span { margin-right: 4px; }
+.hero .btn-email:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
 
 .hero-facts {
   display: flex;
@@ -334,6 +336,7 @@ body.is-draft [data-placeholder]::after {
   text-transform: uppercase;
 }
 .hero-facts dd { margin: 2px 0 0; color: white; font-size: 21px; font-weight: 800; line-height: 1.2; }
+.hero-facts dd.hero-fact-sectors { max-width: 260px; font-size: 16px; line-height: 1.45; }
 
 .hero-media { margin: 0; }
 .hero-media img {

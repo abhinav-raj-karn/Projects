@@ -1,6 +1,6 @@
 # SS FREELANCER — v2
 
-A static one-page site: plain HTML, CSS and vanilla JavaScript. No packages, no build step, no external requests — it works offline.
+A static one-page site: plain HTML, CSS and vanilla JavaScript. No packages and no build step. The page works offline; the enquiry form uses FormSubmit, so sending needs an internet connection and a one-time email confirmation.
 
 ## Run it locally
 
@@ -50,7 +50,7 @@ Search `index.html` for `data-placeholder` / `TODO`. The list is:
 | Google Maps embed | contact | Replace `src="about:blank"` on the iframe with the Maps embed URL |
 | Workshop address | contact | Add the full address |
 | Response time / working hours | contact | Add real details |
-| Form backend note | contact | Remove once the form actually sends enquiries |
+| FormSubmit activation | contact | Confirm the first submission from `ssfreelancer@zohomail.in`, then send a real test enquiry |
 | Footer contact details | footer | Replace phone/email |
 | Social preview image | `<head>` | Replace `og-image.svg` with a real 1200×630 PNG/JPG |
 | Canonical / structured data | `<head>` | Confirm URL; add `LocalBusiness` JSON-LD with real name, phone, address, hours |
@@ -59,23 +59,19 @@ Search `index.html` for `data-placeholder` / `TODO`. The list is:
 
 Put them in `assets/images/`. Good targets: hero 1600×1200, products 1200×900, gallery 1600×1200. Export as WebP or compressed JPG (aim for under 200 KB each) and add `loading="lazy"` to anything below the fold. Keep the `width` and `height` attributes on `<img>` to avoid layout shift.
 
-### Wiring the enquiry form
+### Enquiry form
 
-The form currently validates locally and shows a demo message — nothing is sent. To make it live:
+The form posts to `ssfreelancer@zohomail.in` through FormSubmit. JavaScript first tries the AJAX endpoint; if that request is blocked or rejected, it falls back to a normal form submission and returns to `?sent=1` on this page with a success message. On the first submission, FormSubmit emails a confirmation link to that address — click it to activate the form. Until activation is complete, submissions will not be delivered.
 
-1. Choose a destination (a free FormSubmit/Formspree endpoint, or a small PHP mailer if GoDaddy hosting supports PHP).
-2. Set `action` and `method="POST"` on `<form id="enquiry-form">`.
-3. In `assets/js/main.js`, replace the final demo `status.textContent = ...` line with `form.submit()`.
-4. Remove the `data-placeholder` note under the form.
-5. Test a real submission and confirm the email arrives (check spam too).
+To change the destination, update both `action` and `data-endpoint` on `<form id="enquiry-form">` in `index.html`, then activate the new address.
 
-The hidden `website` field is a honeypot — leave it in place to reduce spam.
+The hidden `_honey` field is a honeypot — leave it in place to reduce spam.
 
 ## Launch checklist
 
 - [ ] No `is-draft` class, no `TODO` or `data-placeholder` left
 - [ ] Every phone/WhatsApp link tested on a phone
-- [ ] Enquiry form sends and the owner receives it
+- [ ] FormSubmit activated; a real test enquiry arrives in the inbox
 - [ ] Google Maps embed shows the correct workshop
 - [ ] Checked at 360px, 768px and desktop widths
 - [ ] Images compressed; page loads fast on mobile data
