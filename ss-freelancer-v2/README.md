@@ -45,7 +45,7 @@ Search `index.html` for `data-placeholder` / `TODO`. The list is:
 | Hero facts | hero | Add real years / projects / sectors, or delete the facts row |
 | Products introduction, descriptions, specs | products | Add real materials, sizes, ratings, lead times |
 | Process steps | process | Confirm the five steps with the workshop |
-| Company story and facts | about | Add founding story, year, team, machinery, certifications |
+| Company story and facts | about | Add founding story, year, team, machinery; ISO certificate added — confirm GST/Udyam/other registrations |
 | Gallery | gallery | Replace six SVGs with real photos; update `data-caption`, `alt` and `data-full` |
 | Google Maps embed | contact | Replace `src="about:blank"` on the iframe with the Maps embed URL |
 | Workshop address | contact | Add the full address |
