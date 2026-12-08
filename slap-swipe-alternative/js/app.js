@@ -241,42 +241,29 @@
   ========================================================= */
   function loginView() {
     var step1 = UI.loginStep === 1;
-    var brandPanel =
-      '<div class="login-left">' +
-      '<div class="login-brand">' + logoMark(36) + '<div><div class="brand-word" style="font-size:21px">Slap</div><div class="brand-tag" style="color:#8f98ba">Billing, simplified</div></div></div>' +
-      '<div class="login-hero">' +
-      '<h1>Create invoices in <em>10 seconds</em>, get paid faster.</h1>' +
-      '<p>GST billing, inventory, payments and reports — everything your business needs, in one beautifully simple app.</p>' +
-      '<div class="login-feats">' +
-      '<div class="login-feat"><i>' + icon('zap') + '</i>Unlimited GST invoices with auto tax calculation</div>' +
-      '<div class="login-feat"><i>' + icon('message') + '</i>Share bills and payment links on WhatsApp</div>' +
-      '<div class="login-feat"><i>' + icon('package') + '</i>Live inventory with low-stock alerts</div>' +
-      '<div class="login-feat"><i>' + icon('bar') + '</i>30+ reports, ready for your accountant</div>' +
-      '</div></div>' +
-      '<div class="login-social"><div class="lg-avatars">' +
-      '<span style="background:#e9edff;color:#3f5ce4">RS</span><span style="background:#ffe9d6;color:#a45b14">LK</span><span style="background:#e6f7ef;color:#0a7a55">AM</span><span style="background:#f3edff;color:#6d28d9">PV</span>' +
-      '</div>Trusted by <b>25,00,000+</b> businesses across India</div>' +
-      '</div>';
+    var avatars =
+      '<span style="background:#e7ecff;color:#3f4fd8">RS</span>' +
+      '<span style="background:#ffe9d6;color:#a45b14">LK</span>' +
+      '<span style="background:#e6f7ef;color:#0a7a55">AM</span>' +
+      '<span style="background:#f3edff;color:#6d28d9">PV</span>';
 
     var content;
     if (step1) {
       content =
-        '<div class="lc-head"><h2>Log in or sign up</h2><p>We\'ll send a 6-digit code to your phone.</p></div>' +
-        '<div class="country-select">🇮🇳 India ' + icon('chevronDown') + '</div>' +
+        '<h1>Log in or sign up</h1>' +
+        '<p class="lc-sub">We\'ll send a 6-digit code to your phone.</p>' +
         '<form onsubmit="App.sendOtp(event)">' +
         '<div class="login-field"><label for="login-phone">Mobile number</label>' +
-        '<div class="phone-box"><span class="cc">+91</span><input id="login-phone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10 digit mobile number" value="' + esc(UI.loginPhone) + '" oninput="App.phoneInput(this)" /></div>' +
-        '<span class="hint" id="phone-hint" style="font-size:11.5px;color:var(--muted)">Use any 10-digit number — this demo does not send SMS.</span></div>' +
+        '<div class="phone-box"><span class="cc">+91</span><input id="login-phone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number" value="' + esc(UI.loginPhone) + '" oninput="App.phoneInput(this)" /></div></div>' +
         '<button class="login-btn" id="login-btn" type="submit" ' + (String(UI.loginPhone).replace(/\D/g, '').length === 10 ? '' : 'disabled') + '>Login</button>' +
         '</form>' +
         '<div class="login-or">or</div>' +
-        '<button class="google-btn" onclick="App.googleLogin()"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.64l3.16-3.16C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>Continue with Google</button>' +
-        '<p class="login-terms">By continuing you agree to our <b>Terms</b> &amp; <b>Privacy Policy</b></p>' +
-        '<div class="login-foot">© ' + new Date().getFullYear() + ' Slap demo · Independent recreation</div>';
+        '<button class="google-btn" onclick="App.googleLogin()"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.64l3.16-3.16C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>Continue with Google</button>';
     } else {
       content =
         '<button class="back-link" onclick="App.backToPhone()">' + icon('arrowLeft') + 'Change number</button>' +
-        '<div class="lc-head" style="text-align:left"><h2>Enter the code</h2><p>Sent to +91 ' + esc(UI.loginPhone) + '</p></div>' +
+        '<h1>Enter the code</h1>' +
+        '<p class="lc-sub">Sent to +91 ' + esc(UI.loginPhone) + '</p>' +
         '<form onsubmit="App.verifyOtp(event)">' +
         '<div class="otp-row" id="otp-row">' +
         '<input inputmode="numeric" maxlength="1" aria-label="Digit 1" oninput="App.otpInput(this,0)" onkeydown="App.otpKey(event,0)" />' +
@@ -287,13 +274,20 @@
         '<input inputmode="numeric" maxlength="1" aria-label="Digit 6" oninput="App.otpInput(this,5)" onkeydown="App.otpKey(event,5)" />' +
         '</div>' +
         '<p class="otp-hint">Demo OTP: <b>123456</b> &nbsp;·&nbsp; <span id="otp-timer">Resend in 0:30</span></p>' +
-        (UI.loginError ? '<div class="info-banner" style="background:var(--red-soft);border-color:#f8d5da;color:#b71f33;margin-bottom:12px">' + icon('alert') + '<span>' + esc(UI.loginError) + '</span></div>' : '') +
+        (UI.loginError ? '<div class="info-banner" style="background:var(--red-soft);border-color:#ffc3d3;color:var(--red);margin-bottom:12px">' + icon('alert') + '<span>' + esc(UI.loginError) + '</span></div>' : '') +
         '<button class="login-btn" type="submit">Verify &amp; continue</button>' +
-        '</form>' +
-        '<p class="login-terms">Having trouble? Use OTP <b>123456</b> in this demo.</p>' +
-        '<div class="login-foot">© ' + new Date().getFullYear() + ' Slap demo · Independent recreation</div>';
+        '</form>';
     }
-    return '<div class="login-wrap">' + brandPanel + '<div class="login-right"><div class="login-card">' + content + '</div></div></div>';
+
+    return '<div class="login-wrap"><div class="login-card">' +
+      '<div class="login-country"><button class="country-select" type="button" onclick="App.showToast(\'India is the only region in this demo\',\'info\')">🇮🇳 India ' + icon('chevronDown') + '</button></div>' +
+      '<div class="login-logo-row"><div class="login-wordmark">' + logoMark(40) + '<div><div class="lw-name">Slap</div><div class="lw-tag">Billing, simplified</div></div></div></div>' +
+      '<div class="login-avatars">' + avatars + '</div>' +
+      '<p class="login-proof">Built for GST-ready businesses across India</p>' +
+      content +
+      '</div>' +
+      '<p class="login-terms">By continuing you agree to our <b>Terms</b> &amp; <b>Privacy Policy</b><br>Demo mode · any 10-digit number · OTP <b>123456</b></p>' +
+      '<div class="login-foot">© ' + new Date().getFullYear() + ' Slap · Independent recreation, not affiliated with Swipe</div></div>';
   }
 
   function phoneInput(el) {
@@ -506,7 +500,7 @@
 
     return '<div class="hero"><div class="h-text">' +
       '<h2>' + greeting() + ', ' + esc(UI.user.name.split(' ')[0]) + ' 👋</h2>' +
-      '<p>Here\'s what\'s happening at ' + esc(company.name) + ' today, ' + esc(formatDateLong(new Date())) + '. You have <b style="color:#fff">' + DB.formatINR(st.outstanding, false) + '</b> pending to collect.</p></div>' +
+      '<p>Here\'s what\'s happening at ' + esc(company.name) + ' today, ' + esc(formatDateLong(new Date())) + '. You have <b style="color:var(--ink);font-weight:700">' + DB.formatINR(st.outstanding, false) + '</b> pending to collect.</p></div>' +
       '<div class="h-actions"><button class="btn btn-primary" onclick="App.newInvoice()">' + icon('plus') + 'Create invoice</button>' +
       '<button class="btn btn-ghost" onclick="App.go(\'#/pos\')">' + icon('monitor') + 'Open POS</button></div></div>' +
       kpis +

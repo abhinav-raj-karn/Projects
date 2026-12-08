@@ -1,7 +1,7 @@
 /* Slap — service worker: app-shell precache + offline navigation fallback */
 'use strict';
 
-var CACHE = 'slap-shell-v1';
+var CACHE = 'slap-shell-v2';
 var SHELL = [
   './',
   './index.html',
