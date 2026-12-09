@@ -23,9 +23,9 @@
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 
   var AVATAR_COLORS = [
-    ['#e9edff', '#3f5ce4'], ['#ffe9d6', '#a45b14'], ['#e6f7ef', '#0a7a55'],
-    ['#f3edff', '#6d28d9'], ['#fdeef0', '#b71f33'], ['#eaf1ff', '#1d4ed8'],
-    ['#fff3d6', '#9a5f0c'], ['#e8f8f1', '#0a7a55']
+    ['#eef2ff', '#2045d1'], ['#fff3e0', '#a45b14'], ['#e6f6ea', '#09864a'],
+    ['#f3edff', '#6d28d9'], ['#fff0f4', '#e11900'], ['#eef2ff', '#234ce8'],
+    ['#fff6cd', '#a34a0b'], ['#ececf0', '#48484e']
   ];
   function avatarColor(seed) {
     var n = 0;

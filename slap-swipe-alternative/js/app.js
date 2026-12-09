@@ -242,9 +242,9 @@
   function loginView() {
     var step1 = UI.loginStep === 1;
     var avatars =
-      '<span style="background:#e7ecff;color:#3f4fd8">RS</span>' +
-      '<span style="background:#ffe9d6;color:#a45b14">LK</span>' +
-      '<span style="background:#e6f7ef;color:#0a7a55">AM</span>' +
+      '<span style="background:#eef2ff;color:#2045d1">RS</span>' +
+      '<span style="background:#fff3e0;color:#a45b14">LK</span>' +
+      '<span style="background:#e6f6ea;color:#09864a">AM</span>' +
       '<span style="background:#f3edff;color:#6d28d9">PV</span>';
 
     var content;
@@ -460,7 +460,7 @@
       return '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2"><title>' + DB.shortDate(series[i].date) + ': ' + DB.formatINR(series[i].total) + '</title></circle>';
     }).join('');
     return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="Sales trend">' +
-      '<defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f6ef7" stop-opacity=".26"/><stop offset="100%" stop-color="#4f6ef7" stop-opacity="0"/></linearGradient></defs>' +
+      '<defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2754ff" stop-opacity=".22"/><stop offset="100%" stop-color="#2754ff" stop-opacity="0"/></linearGradient></defs>' +
       grid + '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' + dots + '</svg>';
   }
 
@@ -874,8 +874,8 @@
   function scanBill() {
     openModal(
       modalHead('Slap AI — scan a bill', 'Turn a photo or PDF into line items automatically.') +
-      '<div class="modal-body"><div style="border:1.5px dashed var(--line-2);border-radius:14px;padding:30px 20px;text-align:center;background:#fbfcff">' +
-      '<div style="width:46px;height:46px;border-radius:13px;background:var(--brand-soft);display:grid;place-items:center;margin:0 auto 11px;color:var(--brand)">' + icon('scan') + '</div>' +
+      '<div class="modal-body"><div style="border:1.5px dashed var(--line-2);border-radius:12px;padding:30px 20px;text-align:center;background:#fafafa">' +
+      '<div style="width:46px;height:46px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;margin:0 auto 11px;color:var(--brand)">' + icon('scan') + '</div>' +
       '<b style="font-size:13.5px">Drop a bill photo or PDF</b><p style="font-size:12px;color:var(--muted);margin:5px 0 0">JPG, PNG or PDF up to 10 MB</p>' +
       '<button class="btn btn-soft btn-sm mt12" onclick="App.closeModal();App.simulateScan()">Try with a sample bill</button></div>' +
       '<p style="font-size:11px;color:var(--faint);margin:12px 2px 4px">This demo simulates extraction. No file leaves your browser.</p></div>' +
@@ -1058,14 +1058,14 @@
       '<div class="sum-row"><span>Total</span><b>' + DB.formatINR(t.total) + '</b></div>' +
       (isEstimate ? '' : '<div class="sum-row"><span>Paid</span><b class="text-green">' + DB.formatINR(paid) + '</b></div>' +
         '<div class="sum-row total" style="margin-top:2px"><span>Balance due</span><b class="' + (balance > 0 ? 'text-red' : 'text-green') + '">' + DB.formatINR(balance) + '</b></div>' +
-        '<div class="due-pill" style="background:' + (status === 'overdue' ? 'var(--red-soft)' : 'var(--green-soft)') + ';color:' + (status === 'overdue' ? '#b71f33' : '#0a7a55') + '">' + icon('calendar') + DB.dueLabel(doc) + '</div>') +
+        '<div class="due-pill" style="background:' + (status === 'overdue' ? 'var(--red-soft)' : 'var(--green-soft)') + ';color:' + (status === 'overdue' ? '#e11900' : '#09864a') + '">' + icon('calendar') + DB.dueLabel(doc) + '</div>') +
       (isEstimate ? '<p style="font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0 0">Send this quote to your customer. Convert it to a tax invoice when they accept.</p>' : '') +
       '<div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">' +
       (isEstimate
         ? (doc.converted
-          ? '<div class="info-banner" style="background:var(--green-soft);border-color:#c9f0e0;color:#0a7a55">' + icon('check') + '<span>This estimate was converted to an invoice.' + (doc.convertedId ? ' <a href="#/invoices/' + attr(doc.convertedId) + '">View invoice</a>' : '') + '</span></div>'
+          ? '<div class="info-banner" style="background:var(--green-soft);border-color:#cdebd8;color:#09864a">' + icon('check') + '<span>This estimate was converted to an invoice.' + (doc.convertedId ? ' <a href="#/invoices/' + attr(doc.convertedId) + '">View invoice</a>' : '') + '</span></div>'
           : '<button class="btn btn-primary btn-block" onclick="App.convertEstimate(\'' + doc.id + '\')">' + icon('invoice') + 'Convert to invoice</button>')
-        : (balance > 0.01 ? '<button class="btn btn-primary btn-block" onclick="App.paymentModal(\'' + doc.id + '\')">' + icon('wallet') + 'Record payment</button>' : '<div class="info-banner" style="background:var(--green-soft);border-color:#c9f0e0;color:#0a7a55">' + icon('check') + '<span>This invoice is fully paid. Nice!</span></div>')) +
+        : (balance > 0.01 ? '<button class="btn btn-primary btn-block" onclick="App.paymentModal(\'' + doc.id + '\')">' + icon('wallet') + 'Record payment</button>' : '<div class="info-banner" style="background:var(--green-soft);border-color:#cdebd8;color:#09864a">' + icon('check') + '<span>This invoice is fully paid. Nice!</span></div>')) +
       '<button class="btn btn-outline btn-block" onclick="App.shareWhatsApp(\'' + doc.id + '\')">' + icon('message') + 'Share on WhatsApp</button>' +
       '<div class="flex gap8"><button class="btn btn-outline" style="flex:1" onclick="App.printDoc()">' + icon('printer') + 'Print</button>' +
       '<button class="btn btn-outline" style="flex:1" onclick="App.copyLink()">' + icon('copy') + 'Copy link</button></div>' +
@@ -1305,7 +1305,7 @@
     var customer = DB.customer(UI.pos.customerId);
     openModal(
       modalHead('Checkout', UI.pos.cart.reduce(function (s, c) { return s + c.qty; }, 0) + ' items · ' + (customer ? customer.name : '')) +
-      '<div class="modal-body"><div style="background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px">' +
+      '<div class="modal-body"><div style="background:#fafafa;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:14px">' +
       UI.pos.cart.map(function (c) {
         var p = DB.product(c.productId);
         return p ? '<div class="sum-row" style="padding:3px 0"><span>' + esc(p.name) + ' × ' + c.qty + '</span><b>' + DB.formatINR(p.price * c.qty) + '</b></div>' : '';
@@ -1649,11 +1649,11 @@
       '<div class="card" style="padding:20px;margin-bottom:16px"><div class="detail-head" style="margin:0">' + avatarHtml(c.name, 52, 'detail-avatar') +
       '<div style="min-width:0"><h2 style="margin:0;font-size:20px;letter-spacing:-.4px">' + esc(c.name) + '</h2>' +
       '<div class="flex gap10 mt4" style="flex-wrap:wrap;font-size:12px;color:var(--muted)"><span>' + icon('phone') + ' ' + esc(c.phone || '—') + '</span><span>' + icon('mail') + ' ' + esc(c.email || '—') + '</span><span>' + icon('pin') + ' ' + esc(c.city || '—') + '</span></div></div>' +
-      '<div style="margin-left:auto;text-align:right"><div class="faint" style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Outstanding</div><div style="font-size:22px;font-weight:750" class="' + (balance > 0 ? 'text-red' : 'text-green') + '">' + DB.formatINR(balance) + '</div></div></div>' +
+      '<div style="margin-left:auto;text-align:right"><div class="faint" style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Outstanding</div><div style="font-size:22px;font-weight:700" class="' + (balance > 0 ? 'text-red' : 'text-green') + '">' + DB.formatINR(balance) + '</div></div></div>' +
       '<div class="divider"></div><div class="grid grid-3">' +
-      '<div><div class="faint" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">GSTIN</div><div style="font-weight:650;margin-top:3px">' + esc(c.gstin || 'Unregistered') + '</div></div>' +
+      '<div><div class="faint" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">GSTIN</div><div style="font-weight:600;margin-top:3px">' + esc(c.gstin || 'Unregistered') + '</div></div>' +
       '<div><div class="faint" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Billing address</div><div style="font-size:12.5px;margin-top:3px;line-height:1.5">' + esc([c.address, c.city, c.state, c.pincode].filter(Boolean).join(', ') || '—') + '</div></div>' +
-      '<div><div class="faint" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Since</div><div style="font-weight:650;margin-top:3px">' + DB.prettyDate(c.createdAt) + '</div></div></div></div>' +
+      '<div><div class="faint" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Since</div><div style="font-weight:600;margin-top:3px">' + DB.prettyDate(c.createdAt) + '</div></div></div></div>' +
 
       '<div class="grid grid-3 mb16">' +
       '<div class="card rep-tile"><div class="rl">Total sales</div><div class="rv">' + DB.formatINR(sales, false) + '</div><div class="rs">' + docs.length + ' invoices</div></div>' +
@@ -2020,13 +2020,13 @@
       '<div class="sum-row"><span>Rounding</span><b>Nearest rupee</b></div><div class="sum-row"><span>Default due date</span><b>15 days</b></div>' +
       '<div class="info-banner mt12">' + icon('sparkles') + '<span>Tip: use the prefix to organise invoices per store or financial year.</span></div></div></div>' +
       '</div><div style="display:flex;flex-direction:column;gap:16px">' +
-      '<div class="card install-card" id="install-card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon('download') + '</span><div><b style="font-size:13.5px">Install Slap</b><div style="font-size:11.5px;color:var(--muted)">Full-screen &amp; offline-ready</div></div></div>' +
+      '<div class="card install-card" id="install-card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon('download') + '</span><div><b style="font-size:13.5px">Install Slap</b><div style="font-size:11.5px;color:var(--muted)">Full-screen &amp; offline-ready</div></div></div>' +
       '<p class="install-help" style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:10px 0 12px">' + esc(installHelp()) + '</p>' +
       '<button class="btn btn-primary btn-block install-btn" onclick="App.promptInstall()"' + (isStandalone() ? ' disabled' : '') + '>' + (isStandalone() ? 'Installed' : 'Install app') + '</button></div>' +
-      '<div class="card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon('user') + '</span><div><b style="font-size:13.5px">' + esc(UI.user.name) + '</b><div style="font-size:11.5px;color:var(--muted)">' + esc(UI.user.role) + ' · ' + esc(UI.user.phone) + '</div></div></div>' +
+      '<div class="card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon('user') + '</span><div><b style="font-size:13.5px">' + esc(UI.user.name) + '</b><div style="font-size:11.5px;color:var(--muted)">' + esc(UI.user.role) + ' · ' + esc(UI.user.phone) + '</div></div></div>' +
       '<div class="divider"></div><div class="sum-row"><span>Plan</span><b>Slap Pro</b></div><div class="sum-row"><span>Businesses</span><b>1</b></div><div class="sum-row"><span>Data</span><b>Local browser</b></div>' +
       '<button class="btn btn-outline btn-block mt12" onclick="App.profileMenu()">Manage profile</button></div>' +
-      '<div class="card" style="padding:18px;border-color:#f6d5da"><b style="font-size:13px;color:var(--red)">Danger zone</b><p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:5px 0 12px">Reset all invoices, customers and products back to fresh demo data.</p>' +
+      '<div class="card" style="padding:18px;border-color:#ffd4dc"><b style="font-size:13px;color:var(--red)">Danger zone</b><p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:5px 0 12px">Reset all invoices, customers and products back to fresh demo data.</p>' +
       '<button class="btn btn-danger btn-block" onclick="App.resetData()">' + icon('refresh') + 'Reset demo data</button></div>' +
       '<div class="card" style="padding:18px"><div style="font-size:11px;color:var(--faint);line-height:1.65">Slap · v1.0<br>Independent UI recreation built from public product information. Not affiliated with Swipe, Nextspeed Technologies, Flipkart or its SLAP app. All data stays in this browser.</div></div>' +
       '</div></div>';
@@ -2124,7 +2124,7 @@
     var c = DB.data().company;
     openModal(
       modalHead('Business', 'Switch or manage your business') +
-      '<div class="modal-body"><button class="company-switch" style="width:100%;background:#f8f9ff;border-color:#dfe5ff"><span class="company-avatar">' + esc(initials(c.name)) + '</span><span class="company-meta"><b>' + esc(c.name) + '</b><span>GSTIN ' + esc(c.gstin) + '</span></span>' + icon('check') + '</button>' +
+      '<div class="modal-body"><button class="company-switch" style="width:100%;background:#eef2ff;border-color:#dfe5ff"><span class="company-avatar">' + esc(initials(c.name)) + '</span><span class="company-meta"><b>' + esc(c.name) + '</b><span>GSTIN ' + esc(c.gstin) + '</span></span>' + icon('check') + '</button>' +
       '<button class="nav-item mt12" style="border:0;background:none;text-align:left" onclick="App.closeModal();App.go(\'#/settings\')">' + icon('settings') + 'Edit business profile</button>' +
       '<button class="nav-item" style="border:0;background:none;text-align:left" onclick="App.showToast(\'Multi-business switching is available on Slap Pro\',\'info\')">' + icon('plus') + 'Add another business <span class="badge violet" style="margin-left:auto">PRO</span></button>' +
       '</div>',

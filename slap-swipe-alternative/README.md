@@ -65,6 +65,21 @@ Extra touches:
 - Print stylesheet that outputs only the invoice paper.
 - All data persists in `localStorage`; the login session persists for the tab.
 
+## Design fidelity
+
+The interface deliberately follows the visual language of the public Swipe login page — measured, not copied: brand `#2754ff`, warm app background `#f8f8f6`, ink `#1d1d1f`, border `#e8e8ed`, 12/9/6px radii and a 480px login card with 42px controls. All code, markup, icons and copy remain original. The tokens are applied across every module — dashboard, invoices, estimates, POS, products, inventory, customers, purchases, payments, expenses, reports and settings — including tables, tabs, badges, modals, forms, POS cards, report bars and the printable invoice. Signed-in Swipe screens could not be observed without an account, so the app shell and signed-in views are an interpretation built on the same tokens, not a pixel clone.
+
+## Verify it
+
+`tools/verify.mjs` drives the app in headless Chromium over the DevTools protocol and asserts 80 behaviours: login and OTP, navigation, GST totals, invoice create/edit/draft/save, POS checkout, product and expense creation, search, PWA manifest/installability, the precached app shell, an offline reload, and mobile layout. It also fails on any uncaught exception or console error, and writes screenshots to `previews/`.
+
+```bash
+python3 -m http.server 8123
+node tools/verify.mjs            # or: node tools/verify.mjs http://127.0.0.1:8123/
+```
+
+It needs Node 22+ and Chromium at `/usr/bin/chromium`; no npm install.
+
 ## Data and reset
 
 The app seeds realistic sample data for **Sharma Traders**, a Bengaluru retailer, including products, customers, invoices, purchases, payments and expenses. Everything you change is saved in your browser.
@@ -84,6 +99,8 @@ icons/                PNG app icons (192, 512, maskable, Apple touch, 32px)
 css/app.css           design system, layout, components, responsive + print styles
 js/store.js           data model, seed data, localStorage, GST math, statuses, reports
 js/app.js             views, router, modals, event handlers, window.App API
+tools/verify.mjs      headless-Chromium end-to-end and PWA verification harness
+previews/             screenshots written by the verification harness
 ```
 
 No frameworks, no bundler, no network calls for app data.
