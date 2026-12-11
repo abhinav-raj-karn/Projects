@@ -370,6 +370,44 @@ try {
   const setStyle = await ev(`(()=>{const b=document.querySelector('#settings-form .btn-primary');const s=getComputedStyle(b);return {bg:s.backgroundColor,br:s.borderRadius,h:s.height};})()`);
   check('settings primary action uses the brand button', setStyle.bg === 'rgb(39, 84, 255)' && setStyle.br === '10px', JSON.stringify(setStyle));
   await shot('19-settings');
+
+  /* ---------------- DARK THEME ---------------- */
+  const appearance = await ev(`(()=>{const b=document.querySelector('#theme-toggle');return {label:b?b.textContent.replace(/\s+/g,' ').trim():'', hasCard:!!b};})()`);
+  check('settings shows the appearance toggle', appearance.hasCard && /dark theme/i.test(appearance.label), appearance.label);
+  await click('#theme-toggle');
+  await sleep(280);
+  const dark = await ev(`(()=>{const cs=e=>getComputedStyle(document.querySelector(e));return {
+    attr:document.documentElement.getAttribute('data-theme'),
+    bodyBg:cs('body').backgroundColor, cardBg:cs('.card').backgroundColor, sidebarBg:cs('.sidebar').backgroundColor,
+    ink:cs('body').color, saved:localStorage.getItem('slap_theme'), meta:document.querySelector('meta[name="theme-color"]').content,
+    label:document.querySelector('#theme-toggle').textContent.replace(/\s+/g,' ').trim()
+  };})()`);
+  check('dark button applies the dark palette', dark.attr === 'dark' && dark.bodyBg === 'rgb(16, 17, 19)' && dark.cardBg === 'rgb(23, 24, 27)' && dark.ink === 'rgb(243, 243, 244)', JSON.stringify(dark));
+  check('dark choice is saved and theme-color updates', dark.saved === 'dark' && dark.meta === '#101113', dark.saved + ' / ' + dark.meta);
+  check('toggle offers the switch back to light', /light theme/i.test(dark.label), dark.label);
+  check('dark sidebar matches the dark surface', dark.sidebarBg === 'rgb(16, 17, 19)', dark.sidebarBg);
+  await shot('20-settings-dark');
+  await ev(`location.hash = '#/home'`);
+  await waitFor(`!!document.querySelector('.hero')`);
+  const darkHome = await ev(`(()=>{const cs=e=>getComputedStyle(document.querySelector(e));return {hero:cs('.hero').backgroundColor,text:cs('.hero').color,over:document.documentElement.scrollWidth>document.documentElement.clientWidth+1};})()`);
+  check('dashboard renders dark without overflow', darkHome.hero === 'rgb(23, 24, 27)' && !darkHome.over, JSON.stringify(darkHome));
+  await shot('21-dashboard-dark');
+  await nav('#/invoices', 'Invoices');
+  const darkDocId = await ev(`(()=>{const d=DB.invoices().filter(x=>!x.draft).sort((a,b)=>(b.date+b.number).localeCompare(a.date+a.number))[0];return d?d.id:null;})()`);
+  await ev(`App.openDoc('invoice', ${JSON.stringify(darkDocId)})`);
+  await waitFor(`!!document.querySelector('#invoice-paper')`);
+  const darkPaper = await ev(`(()=>{const p=getComputedStyle(document.querySelector('#invoice-paper'));return {bg:p.backgroundColor,color:p.color};})()`);
+  check('invoice paper stays white in dark mode', darkPaper.bg === 'rgb(255, 255, 255)' && darkPaper.color === 'rgb(29, 29, 31)', JSON.stringify(darkPaper));
+  await nav('#/invoices', 'Invoices');
+  await send('Page.reload', { ignoreCache: false });
+  await waitFor(`!!document.querySelector('.app') && document.documentElement.getAttribute('data-theme')==='dark'`, 9000);
+  check('dark theme persists across reloads', true);
+  await nav('#/settings', 'Settings');
+  await click('#theme-toggle');
+  await sleep(250);
+  const lightAgain = await ev(`(()=>{const s=getComputedStyle(document.body),b=getComputedStyle(document.querySelector('.card'));return {attr:document.documentElement.getAttribute('data-theme'),bodyBg:s.backgroundColor,cardBg:b.backgroundColor,saved:localStorage.getItem('slap_theme')};})()`);
+  check('toggling back restores the light theme', lightAgain.attr === 'light' && lightAgain.bodyBg === 'rgb(248, 248, 246)' && lightAgain.cardBg === 'rgb(255, 255, 255)' && lightAgain.saved === 'light', JSON.stringify(lightAgain));
+
   await nav('#/estimates', 'Estimates');
   check('estimates screen renders', (await ev(`document.querySelectorAll('#docs-body .doc-row').length`)) >= 0);
 
@@ -468,6 +506,14 @@ try {
   await waitFor(`!!document.querySelector('.login-card')`);
   await sleep(250);
   await shot('09-mobile-login');
+  await ev(`localStorage.setItem('slap_theme','dark')`);
+  await send('Page.reload', { ignoreCache: false });
+  await waitFor(`!!document.querySelector('.login-card') && document.documentElement.getAttribute('data-theme')==='dark'`);
+  await sleep(250);
+  const darkLogin = await ev(`(()=>{const w=getComputedStyle(document.querySelector('.login-wrap')),c=getComputedStyle(document.querySelector('.login-card'));return {wrap:w.backgroundColor,card:c.backgroundColor,meta:document.querySelector('meta[name="theme-color"]').content};})()`);
+  check('dark theme carries to the login screen', darkLogin.wrap === 'rgb(16, 17, 19)' && darkLogin.card === 'rgb(23, 24, 27)' && darkLogin.meta === '#101113', JSON.stringify(darkLogin));
+  await shot('22-mobile-login-dark');
+  await ev(`localStorage.setItem('slap_theme','light')`);
   await send('Emulation.clearDeviceMetricsOverride');
 
 } catch (e) {

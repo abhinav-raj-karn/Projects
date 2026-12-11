@@ -55,7 +55,7 @@ The demo does not send SMS. "Continue with Google" also signs you straight in.
 | Payments | All collections with mode breakdown, quick payment against any unpaid invoice |
 | Expenses | Category tracking, add/delete, monthly and all-time totals |
 | Reports | Sales, tax, receivables and top-product/customer insights, period switcher, CSV export |
-| Settings | Business profile, GSTIN, address, bank/UPI, invoice prefix and default terms, app install, demo data reset |
+| Settings | Business profile, GSTIN, address, bank/UPI, invoice prefix and default terms, light/dark appearance toggle, app install, demo data reset |
 
 Extra touches:
 
@@ -63,11 +63,12 @@ Extra touches:
 - `Ctrl/Cmd + K` or `/` opens the search palette; `N` starts a new invoice; `Esc` closes overlays.
 - Toast notifications, confirm dialogs and keyboard-friendly forms.
 - Print stylesheet that outputs only the invoice paper.
+- Light and dark themes, switched from Settings → Appearance; the choice is saved on the device and applied to the login screen too.
 - All data persists in `localStorage`; the login session persists for the tab.
 
 ## Design fidelity
 
-The interface deliberately follows the visual language of the public Swipe login page — measured, not copied: brand `#2754ff`, warm app background `#f8f8f6`, ink `#1d1d1f`, border `#e8e8ed`, 12/9/6px radii and a 480px login card with 42px controls. All code, markup, icons and copy remain original. The tokens are applied across every module — dashboard, invoices, estimates, POS, products, inventory, customers, purchases, payments, expenses, reports and settings — including tables, tabs, badges, modals, forms, POS cards, report bars and the printable invoice. Signed-in Swipe screens could not be observed without an account, so the app shell and signed-in views are an interpretation built on the same tokens, not a pixel clone.
+The interface deliberately follows the visual language of the public Swipe login page — measured, not copied: brand `#2754ff`, warm app background `#f8f8f6`, ink `#1d1d1f`, border `#e8e8ed`, 12/9/6px radii and a 480px login card with 42px controls. All code, markup, icons and copy remain original. The tokens are applied across every module — dashboard, invoices, estimates, POS, products, inventory, customers, purchases, payments, expenses, reports and settings — including tables, tabs, badges, modals, forms, POS cards, report bars and the printable invoice. Dark mode is a second token set over the same layout: dark surfaces, light ink, the same brand blue and adjusted borders/shadows, while the printable invoice paper stays white for readable print/PDF output. Signed-in Swipe screens could not be observed without an account, so the app shell and signed-in views are an interpretation built on the same tokens, not a pixel clone.
 
 ## Verify it
 

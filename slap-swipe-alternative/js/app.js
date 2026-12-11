@@ -6,6 +6,24 @@
   var root = document.getElementById('root');
   var modalRoot = document.getElementById('modal-root');
   var toastRoot = document.getElementById('toast-root');
+  var THEME_KEY = 'slap_theme';
+
+  function readTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function applyTheme(theme) {
+    var dark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#101113' : '#2754ff');
+  }
+  function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function setTheme(theme) {
+    var next = theme === 'dark' ? 'dark' : 'light';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    applyTheme(next);
+  }
+  applyTheme(readTheme());
 
   /* =========================================================
      Utilities
@@ -98,6 +116,7 @@
     copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     rotate: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
     user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     bolt: '<path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z"/>',
     briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
@@ -2020,6 +2039,9 @@
       '<div class="sum-row"><span>Rounding</span><b>Nearest rupee</b></div><div class="sum-row"><span>Default due date</span><b>15 days</b></div>' +
       '<div class="info-banner mt12">' + icon('sparkles') + '<span>Tip: use the prefix to organise invoices per store or financial year.</span></div></div></div>' +
       '</div><div style="display:flex;flex-direction:column;gap:16px">' +
+      '<div class="card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon(currentTheme()==='dark'?'sun':'moon') + '</span><div><b style="font-size:13.5px">Appearance</b><div style="font-size:11.5px;color:var(--muted)">' + (currentTheme()==='dark'?'Dark theme is on.':'Light theme is on.') + '</div></div></div>' +
+      '<p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:10px 0 12px">Switch between light and dark mode. Your choice is saved on this device.</p>' +
+      '<button class="btn btn-outline btn-block" id="theme-toggle" onclick="App.toggleTheme()">' + icon(currentTheme()==='dark'?'sun':'moon') + (currentTheme()==='dark' ? 'Switch to light theme' : 'Switch to dark theme') + '</button></div>' +
       '<div class="card install-card" id="install-card" style="padding:18px"><div class="flex gap12"><span class="kpi-ico" style="width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">' + icon('download') + '</span><div><b style="font-size:13.5px">Install Slap</b><div style="font-size:11.5px;color:var(--muted)">Full-screen &amp; offline-ready</div></div></div>' +
       '<p class="install-help" style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:10px 0 12px">' + esc(installHelp()) + '</p>' +
       '<button class="btn btn-primary btn-block install-btn" onclick="App.promptInstall()"' + (isStandalone() ? ' disabled' : '') + '>' + (isStandalone() ? 'Installed' : 'Install app') + '</button></div>' +
@@ -2047,6 +2069,12 @@
     c.prefix = ((document.getElementById('set-prefix') || {}).value.trim() || 'INV').toUpperCase();
     c.terms = (document.getElementById('set-terms') || {}).value.trim();
     DB.persist(); render(); toast('Business settings saved');
+  }
+  function toggleTheme() {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    render();
+    toast(next === 'dark' ? 'Dark theme on' : 'Light theme on');
   }
   function resetData() {
     confirmDialog('Reset all demo data?', 'Every invoice, customer, product, payment and expense will be replaced with the original sample data. This cannot be undone.', 'Reset data', true, function () {
@@ -2299,7 +2327,7 @@
     verifyOtp: verifyOtp, googleLogin: googleLogin, signOut: signOut,
     // chrome
     go: go, render: render, closeModal: closeModal, confirmYes: function () { var cb = confirmCb; confirmCb = null; if (cb) cb(); },
-    showToast: toast, openSidebar: function () { UI.sidebarOpen = true; render(); }, closeSidebar: function () { UI.sidebarOpen = false; render(); },
+    showToast: toast, toggleTheme: toggleTheme, openSidebar: function () { UI.sidebarOpen = true; render(); }, closeSidebar: function () { UI.sidebarOpen = false; render(); },
     profileMenu: profileMenu, companyMenu: companyMenu, notifications: notifications,
     openSearch: openSearch, searchInput: searchInput, paletteGo: paletteGo,
     // docs
