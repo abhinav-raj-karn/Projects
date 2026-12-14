@@ -783,10 +783,14 @@ table.data .actions .icon-btn{display:inline-grid}
 .print-sheet{display:none}
 @media print{
   @page{size:A4;margin:12mm}
-  body{background:#fff}
-  .app,.modal-backdrop,.toast-root{display:none !important}
-  .print-sheet{display:block !important;position:static}
+  html,body{background:#fff !important}
+  .app{display:block !important;min-height:0}
+  .sidebar,.topbar,.scrim,.modal-backdrop,.toast-root,.no-print{display:none !important}
+  .main{margin-left:0 !important;display:block;min-height:0}
+  .view{display:block !important;padding:0 !important;max-width:none !important;margin:0 !important}
+  .view > :not(.print-sheet){display:none !important}
+  .print-sheet{display:block !important;position:static !important}
+  .print-sheet .paper-shell{display:block}
   .print-sheet .paper{box-shadow:none;max-width:none;padding:0;min-height:0;border-radius:0;width:auto}
   .print-sheet .p-ribbon{display:none}
-  .no-print{display:none !important}
 }

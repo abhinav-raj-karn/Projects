@@ -240,6 +240,25 @@ try {
   check('invoice ribbon uses brand blue', paper.ribbon === 'rgb(39, 84, 255)', paper.ribbon);
   await shot('04-invoice-preview');
 
+  /* print / PDF: the print sheet must be visible while the app chrome is hidden */
+  const docNumber = await ev(`DB.docById(${JSON.stringify(docId)}).number`);
+  await send('Emulation.setEmulatedMedia', { media: 'print' });
+  await sleep(250);
+  const printView = await ev(`(()=>{const ps=document.querySelector('.print-sheet'),p=ps&&ps.querySelector('.paper');
+    return {display:ps?getComputedStyle(ps).display:'missing',paperH:p?Math.round(p.getBoundingClientRect().height):0,
+      text:p?p.textContent.replace(/\s+/g,' ').trim().slice(0,1200):'',
+      sidebar:getComputedStyle(document.querySelector('.sidebar')).display,
+      preview:getComputedStyle(document.querySelector('.preview-layout')).display};})()`);
+  check('print media shows only the invoice paper', printView.display === 'block' && printView.paperH > 400 && printView.sidebar === 'none' && printView.preview === 'none', JSON.stringify(printView));
+  check('print sheet contains the invoice details', printView.text.indexOf(docNumber) > -1, printView.text);
+  await shot('04b-invoice-print');
+  const pdf = await send('Page.printToPDF', { printBackground: true });
+  const pdfBuf = Buffer.from(pdf.data, 'base64');
+  fs.writeFileSync(path.join(SHOTS, 'invoice-print-check.pdf'), pdfBuf);
+  check('print-to-PDF produces a non-empty document', pdfBuf.length > 8000, pdfBuf.length + ' bytes');
+  await send('Emulation.setEmulatedMedia', { media: 'screen' });
+  await sleep(150);
+
   await ev(`App.editDoc('invoice', ${JSON.stringify(docId)})`);
   await waitFor(`!!document.querySelector('.editor-layout') && document.querySelectorAll('#items-body tr.item-row').length > 0`);
   const editor = await ev(`(()=>({
