@@ -514,6 +514,68 @@ try {
   await send('Emulation.clearDeviceMetricsOverride');
   await sleep(250);
 
+  /* ---------------- CALCULATION CHECKS ---------------- */
+  const calc = await ev(`(()=>{
+    const fresh = () => { DB.reset(); return DB; };
+    fresh();
+    const inv1 = DB.docById('d1'); // Aashirvaad 4*285 + Tata Salt 10*28 + India Gate 2*650, 5% GST, same state
+    const t1 = DB.docTotals(inv1);
+    const sameState = {subtotal:t1.subtotal,taxable:t1.taxable,taxTotal:t1.taxTotal,total:t1.total,cgst:t1.cgst,sgst:t1.sgst,igst:t1.igst,interState:t1.interState,roundOff:t1.roundOff};
+
+    const inv4 = DB.docById('d4'); // Anand Traders (Maharashtra) inter-state
+    const t4 = DB.docTotals(inv4);
+    const inter = {cgst:t4.cgst,sgst:t4.sgst,igst:t4.igst,interState:t4.interState,taxTotal:t4.taxTotal,total:t4.total};
+
+    // discount + roundoff
+    const discDoc = {type:'invoice',customerId:'c1',items:[{name:'X',qty:3,rate:99.5,disc:10,tax:18}],extraDiscount:5};
+    const tDisc = DB.docTotals(discDoc); // 3*99.5=298.5, disc 10%=29.85, taxable 268.65, tax 48.357, gross 317.007, extra 5 => raw 312.007, round 312, roundOff -0.01
+    const discount = {subtotal:tDisc.subtotal,itemDiscount:tDisc.itemDiscount,taxable:tDisc.taxable,taxTotal:tDisc.taxTotal,extraDiscount:tDisc.extraDiscount,roundOff:tDisc.roundOff,total:tDisc.total};
+
+    // draft/final/revert/final stock must not double-apply
+    fresh();
+    const p = DB.product('p2'); // Tata Salt stock 120
+    const stock0 = p.stock;
+    const draft = {id:'calc_d1',type:'invoice',number:'INV-CALC-1',customerId:'c1',date:DB.today(),dueDate:DB.today(),items:[{productId:'p2',name:p.name,hsn:p.hsn,qty:5,rate:p.price,disc:0,tax:p.tax,unit:p.unit}],extraDiscount:0,notes:'',payments:[],draft:true,stockApplied:false};
+    DB.addDocument(draft);
+    const sAfterDraftCreate = DB.product('p2').stock; // should not change
+    draft.draft = false; DB.updateDocument(draft);
+    const sAfterFinalize = DB.product('p2').stock; // -5
+    draft.draft = true; DB.updateDocument(draft);
+    const sAfterRevert = DB.product('p2').stock; // back
+    draft.draft = false; DB.updateDocument(draft);
+    const sAfterFinalize2 = DB.product('p2').stock; // -5 once
+    DB.deleteDocument('calc_d1');
+    const sAfterDelete = DB.product('p2').stock; // back
+    const stockFlow = {stock0,sAfterDraftCreate,sAfterFinalize,sAfterRevert,sAfterFinalize2,sAfterDelete};
+
+    // purchase must increase stock, delete must reverse
+    fresh();
+    const p3 = DB.product('p3'); const stockP0 = p3.stock;
+    const pur = {id:'calc_p1',type:'purchase',number:'PUR-CALC-1',vendorId:'v1',date:DB.today(),dueDate:DB.today(),items:[{productId:'p3',name:p3.name,hsn:p3.hsn,qty:7,rate:p3.price,disc:0,tax:p3.tax,unit:p3.unit}],extraDiscount:0,notes:'',payments:[],draft:false,stockApplied:false};
+    DB.addDocument(pur);
+    const sAfterPur = DB.product('p3').stock;
+    DB.deleteDocument('calc_p1');
+    const sAfterPurDelete = DB.product('p3').stock;
+    const purchaseFlow = {stockP0,sAfterPur,sAfterPurDelete};
+
+    // payments/balance
+    fresh();
+    const balDoc = DB.docById('d2');
+    const paid = DB.docPaid(balDoc);
+    const balance = DB.docBalance(balDoc);
+    const total = DB.docTotals(balDoc).total;
+    const pay = {paid,balance,total,ok:Math.abs((paid+balance)-total) < 0.02};
+
+    fresh();
+    return {sameState,inter,discount,stockFlow,purchaseFlow,pay};
+  })()`);
+  check('same-state GST totals are correct', calc.sameState.subtotal===2720 && calc.sameState.taxable===2720 && calc.sameState.taxTotal===136 && calc.sameState.total===2856 && calc.sameState.cgst===68 && calc.sameState.sgst===68 && calc.sameState.igst===0 && calc.sameState.interState===false && calc.sameState.roundOff===0, JSON.stringify(calc.sameState));
+  check('inter-state invoice uses IGST', calc.inter.interState===true && calc.inter.igst===calc.inter.taxTotal && calc.inter.cgst===0 && calc.inter.sgst===0 && calc.inter.igst>0, JSON.stringify(calc.inter));
+  check('discount and round-off are calculated correctly', calc.discount.subtotal===298.5 && calc.discount.itemDiscount===29.85 && calc.discount.taxable===268.65 && Math.abs(calc.discount.taxTotal-48.36) < 0.02 && calc.discount.total===312 && Math.abs(calc.discount.roundOff - (-0.01)) < 0.02, JSON.stringify(calc.discount));
+  check('draft/finalize/revert/finalize stock does not double-apply', calc.stockFlow.sAfterDraftCreate===calc.stockFlow.stock0 && calc.stockFlow.sAfterFinalize===calc.stockFlow.stock0-5 && calc.stockFlow.sAfterRevert===calc.stockFlow.stock0 && calc.stockFlow.sAfterFinalize2===calc.stockFlow.stock0-5 && calc.stockFlow.sAfterDelete===calc.stockFlow.stock0, JSON.stringify(calc.stockFlow));
+  check('purchase increases stock and delete reverses it', calc.purchaseFlow.sAfterPur===calc.purchaseFlow.stockP0+7 && calc.purchaseFlow.sAfterPurDelete===calc.purchaseFlow.stockP0, JSON.stringify(calc.purchaseFlow));
+  check('payment + balance equals invoice total', calc.pay.ok && calc.pay.total>0, JSON.stringify(calc.pay));
+
   /* ---------------- DIAGNOSTICS ---------------- */
   check('no uncaught page exceptions', exceptions.length === 0, exceptions.join(' | '));
   check('no console errors', consoleErrors.length === 0, consoleErrors.join(' | '));

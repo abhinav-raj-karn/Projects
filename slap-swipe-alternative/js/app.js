@@ -930,6 +930,7 @@
     var items = ed.items.filter(function (it) { return it.name && Number(it.qty) > 0; });
     if (!items.length) { toast('Add at least one item with quantity', 'error'); return; }
     var termsEl = document.getElementById('ed-terms');
+    var existing = ed.id ? DB.docById(ed.id) : null;
     var doc = {
       id: ed.id || DB.uid('d'),
       type: ed.type || 'invoice',
@@ -942,10 +943,10 @@
       extraDiscount: Number(ed.extraDiscount) || 0,
       notes: ed.notes || '',
       terms: termsEl ? termsEl.value : '',
-      payments: ed.payments || [],
+      payments: (existing || ed).payments || [],
       draft: !!asDraft,
-      stockApplied: ed._isNew ? true : (ed.stockApplied || 'done'),
-      createdAt: ed.createdAt || new Date().toISOString()
+      stockApplied: existing ? existing.stockApplied : false,
+      createdAt: (existing || ed).createdAt || new Date().toISOString()
     };
     if (ed._isNew) {
       DB.addDocument(doc);
@@ -1198,7 +1199,7 @@
     doc.dueDate = DB.addDays(DB.today(), 15);
     doc.payments = [];
     doc.draft = false;
-    doc.stockApplied = true;
+    doc.stockApplied = false;
     doc.createdAt = new Date().toISOString();
     DB.addDocument(doc);
     est.converted = true;
@@ -1352,7 +1353,7 @@
         id: DB.uid('pay'), amount: t.total, mode: mode, date: DB.today(),
         note: tendered > t.total ? 'Tendered ' + DB.formatINR(tendered) + ' · change ' + DB.formatINR(tendered - t.total) : ''
       }] : [],
-      draft: false, stockApplied: true, createdAt: new Date().toISOString()
+      draft: false, stockApplied: false, createdAt: new Date().toISOString()
     };
     DB.addDocument(doc);
     var change = tendered - t.total;

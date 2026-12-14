@@ -105,7 +105,7 @@
         statusNote: '',
         payments: cfg.payments || [],
         draft: !!cfg.draft,
-        stockApplied: (cfg.type || 'invoice') === 'invoice' ? 'done' : true,
+        stockApplied: (cfg.type || 'invoice') === 'invoice' ? 'done' : ((cfg.type || 'invoice') === 'purchase' ? 'seed' : true),
         createdAt: cfg.date + 'T10:00:00'
       };
     }
@@ -308,9 +308,15 @@
     return prefix + '-' + year + '-' + String(n).padStart(4, '0');
   }
 
+  function stockAppliedDone(doc) {
+    return doc && (doc.stockApplied === 'done' || doc.stockApplied === true || doc.stockApplied === 'seed');
+  }
   function addDocument(doc) {
     db.documents.unshift(doc);
-    applyStock(doc, -1);
+    // Apply stock: invoice sells stock out (-1), purchase brings stock in (+1).
+    if (!doc.draft && (doc.type === 'invoice' || doc.type === 'purchase') && !stockAppliedDone(doc)) {
+      applyStock(doc, doc.type === 'purchase' ? 1 : -1);
+    }
     addActivity((doc.type === 'invoice' ? 'Invoice ' : doc.type === 'estimate' ? 'Estimate ' : 'Purchase ') + doc.number + ' created' + (party(doc) ? ' for ' + party(doc).name : ''));
     persist();
     return doc;
@@ -320,14 +326,18 @@
     var idx = db.documents.findIndex(function (d) { return d.id === doc.id; });
     if (idx > -1) {
       var old = db.documents[idx];
+      var oldSnap = JSON.parse(JSON.stringify(old));
       if (doc.type === 'invoice') {
-        if (!doc.draft && old.stockApplied !== 'done') {
-          /* Draft being finalised: apply its stock movement now. */
-          doc.stockApplied = true;
+        // Rely on the stored stockApplied marker, not oldSnap.draft (caller may have mutated the same object reference).
+        var wasApplied = stockAppliedDone(oldSnap);
+        var nowFinal = !doc.draft;
+        if (nowFinal && !wasApplied) {
+          /* Draft (never applied) being finalised: apply stock once. */
           applyStock(doc, -1);
-        } else if (!doc.draft && old.stockApplied === 'done' && doc.stockApplied === 'done') {
-          /* Already-applied invoice: reconcile the difference in lines. */
-          (old.items || []).forEach(function (it) {
+          doc.stockApplied = 'done';
+        } else if (nowFinal && wasApplied) {
+          /* Already-applied invoice edited: reconcile line differences. */
+          (oldSnap.items || []).forEach(function (it) {
             var p = product(it.productId);
             if (!p || p.stock === null) return;
             p.stock = Math.max(0, p.stock + (Number(it.qty) || 0));
@@ -337,10 +347,51 @@
             if (!p || p.stock === null) return;
             p.stock = Math.max(0, p.stock - (Number(it.qty) || 0));
           });
-        } else if (doc.draft && old.stockApplied === 'done') {
+          doc.stockApplied = 'done';
+        } else if (!nowFinal && wasApplied) {
           /* Finalised invoice reverted to draft: return stock. */
-          applyStock(old, 1);
-          doc.stockApplied = true;
+          (oldSnap.items || []).forEach(function (it) {
+            var p = product(it.productId);
+            if (!p || p.stock === null) return;
+            var qty = Number(it.qty) || 0;
+            p.stock = Math.max(0, p.stock + qty);
+            db.movements.unshift({ id: uid('m'), productId: p.id, type: 'in', qty: qty, date: doc.date || today(), note: 'Invoice ' + (oldSnap.number || doc.number) + ' reverted to draft' });
+          });
+          doc.stockApplied = false;
+        } else {
+          /* Draft saved as draft: never touch stock. */
+          doc.stockApplied = false;
+        }
+      } else if (doc.type === 'purchase') {
+        // Purchases are recorded as final documents; reconcile if lines changed.
+        var pWasApplied = stockAppliedDone(oldSnap);
+        var pNowFinal = !doc.draft;
+        if (pNowFinal && !pWasApplied) {
+          applyStock(doc, 1);
+          doc.stockApplied = 'done';
+        } else if (pNowFinal && pWasApplied) {
+          (oldSnap.items || []).forEach(function (it) {
+            var p = product(it.productId);
+            if (!p || p.stock === null) return;
+            p.stock = Math.max(0, p.stock - (Number(it.qty) || 0));
+          });
+          (doc.items || []).forEach(function (it) {
+            var p = product(it.productId);
+            if (!p || p.stock === null) return;
+            p.stock = Math.max(0, p.stock + (Number(it.qty) || 0));
+          });
+          doc.stockApplied = 'done';
+        } else if (!pNowFinal && pWasApplied) {
+          (oldSnap.items || []).forEach(function (it) {
+            var p = product(it.productId);
+            if (!p || p.stock === null) return;
+            var qty = Number(it.qty) || 0;
+            p.stock = Math.max(0, p.stock - qty);
+            db.movements.unshift({ id: uid('m'), productId: p.id, type: 'out', qty: qty, date: doc.date || today(), note: 'Purchase ' + (oldSnap.number || doc.number) + ' reverted to draft' });
+          });
+          doc.stockApplied = false;
+        } else {
+          doc.stockApplied = !!doc.stockApplied && doc.stockApplied !== false ? doc.stockApplied : false;
         }
       }
       db.documents[idx] = doc;
@@ -352,28 +403,30 @@
   function deleteDocument(id) {
     var doc = docById(id);
     if (!doc) return;
-    applyStock(doc, 1);
+    if (doc.type === 'invoice' && stockAppliedDone(doc) && !doc.draft) applyStock(doc, 1);
+    if (doc.type === 'purchase' && stockAppliedDone(doc) && !doc.draft) applyStock(doc, -1);
     db.documents = db.documents.filter(function (d) { return d.id !== id; });
     persist();
   }
 
   function applyStock(doc, sign) {
-    if (!doc || doc.stockApplied === false || doc.draft) return;
-    if (doc.type !== 'invoice' && doc.type !== 'purchase' && doc.type !== 'estimate') return;
-    if (doc.type === 'estimate') return;
-    if (sign < 0 && doc.stockApplied === 'done') return;
-    if (sign > 0 && doc.stockApplied !== 'done') return;
+    if (!doc || doc.draft) return;
+    if (doc.type !== 'invoice' && doc.type !== 'purchase') return;
     (doc.items || []).forEach(function (it) {
       var p = product(it.productId);
       if (!p || p.stock === null) return;
       var qty = Number(it.qty) || 0;
-      p.stock = Math.max(0, p.stock + (sign < 0 ? -qty : qty));
-      if (sign < 0) {
-        db.movements.unshift({ id: uid('m'), productId: p.id, type: 'out', qty: qty, date: doc.date, note: (doc.type === 'invoice' ? 'Invoice ' : 'Stock out ') + doc.number });
-      }
+      p.stock = Math.max(0, p.stock + (sign * qty));
+      db.movements.unshift({
+        id: uid('m'),
+        productId: p.id,
+        type: sign > 0 ? 'in' : 'out',
+        qty: qty,
+        date: doc.date || today(),
+        note: (doc.type === 'invoice' ? 'Invoice ' : 'Purchase ') + doc.number
+      });
     });
-    if (sign < 0) doc.stockApplied = 'done';
-    else doc.stockApplied = true;
+    doc.stockApplied = sign !== 0 ? 'done' : doc.stockApplied;
   }
 
   function adjustStock(productId, delta, note, type) {
