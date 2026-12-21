@@ -1,4 +1,4 @@
-/* SS FREELANCER — v2
+/* S S FREELANCER — v2
    Dark industrial brochure site. No dependencies. */
 
 :root {
@@ -371,6 +371,7 @@ body.is-draft [data-placeholder]::after {
 .hero-media { margin: 0; }
 .hero-media img {
   width: 100%;
+  height: auto;
   border: 1px solid rgba(255, 255, 255, .22);
   box-shadow: 0 24px 50px rgba(0, 0, 0, .3);
 }

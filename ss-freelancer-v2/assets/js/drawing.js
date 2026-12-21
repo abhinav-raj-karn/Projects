@@ -1,4 +1,4 @@
-/* SS FREELANCER — multi-step drawing form. Vanilla JS, no dependencies. */
+/* S S FREELANCER — multi-step drawing form. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
 
